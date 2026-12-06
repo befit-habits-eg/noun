@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>أرقام سكون</title>
+<style>
+  :root{--ink:#0f2f28;--ink2:#5b7a70;--gold:#c9a253;--card:rgba(255,253,246,.92);--line:rgba(176,138,63,.28)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(120% 80% at 88% 0%,#dff0df 0,rgba(223,240,223,0) 62%),radial-gradient(100% 70% at 8% 14%,#eaf7ea 0,rgba(234,247,234,0) 55%),linear-gradient(175deg,#fbf7ea 0,#eaf4e6 34%,#dfeee6 64%,#e4e8f6 100%);}
+  .wrap{max-width:520px;margin:0 auto;padding:26px 18px 40px}
+  h1{font-size:22px;margin:0 0 4px;font-weight:800}
+  .sub{font-size:13px;color:var(--ink2);margin:0 0 18px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .card b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .card span{font-size:12px;color:var(--ink2)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;margin-bottom:14px}
+  .panel h2{font-size:14px;margin:0 0 10px;font-weight:800}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:110px;direction:ltr}
+  .bar{flex:1;background:linear-gradient(180deg,#8fb9e8,#7fd3b2);border-radius:4px 4px 2px 2px;min-height:3px;opacity:.95}
+  .bar.zero{background:rgba(120,150,140,.22)}
+  .axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2);margin-top:6px;direction:ltr}
+  .note{font-size:11.5px;line-height:1.7;color:var(--ink2)}
+  .note li{margin-bottom:6px}
+  ul{padding-inline-start:18px;margin:6px 0 10px}
+  .lock{text-align:center;padding:60px 20px;font-size:14px;color:var(--ink2)}
+  footer{font-size:10.5px;color:var(--ink2);text-align:center;margin-top:18px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+  var KEY = "d3fe16c7317949b528c0d42927d0de3a72d3c589";
+  var NS = "sakoon-7fq2n";
+  var BASE = "https://abacus.jasoncameron.dev/get/" + NS + "/";
+  var START = "6 ديسمبر 2026";
+  var DAILY_FROM = "7 ديسمبر 2026";
+  var got = new URLSearchParams(location.search).get("k") || "";
+  var root = document.getElementById("app");
+  if (got !== KEY) {
+    root.innerHTML = '<div class="lock">الصفحة دي خاصة.<br>محتاجة اللينك الكامل اللي فيه المفتاح.</div>';
+    return;
+  }
+  function num(n){ try { return Number(n).toLocaleString("ar-EG"); } catch(e){ return String(n); } }
+  function get(k){
+    return fetch(BASE + k, {cache:"no-store"}).then(function(r){ return r.json(); })
+      .then(function(j){ var v = (j && typeof j.value !== "undefined") ? j.value : j; return Number(v) || 0; })
+      .catch(function(){ return null; });
+  }
+  function dayKey(d){
+    var m = String(d.getMonth()+1).padStart(2,"0"), dd = String(d.getDate()).padStart(2,"0");
+    return "d-" + d.getFullYear() + "-" + m + "-" + dd;
+  }
+  var days = [];
+  for (var i = 29; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  Promise.all([get("opens"), get("installs")].concat(days.map(function(d){ return get(dayKey(d)); }))).then(function(res){
+    var opens = res[0], installs = res[1], daily = res.slice(2);
+    var max = Math.max.apply(null, daily.concat([1]));
+    var bars = daily.map(function(v, i){
+      var h = Math.round(((v || 0) / max) * 100);
+      return '<div class="bar' + ((v || 0) === 0 ? ' zero' : '') + '" style="height:' + Math.max(h, 3) + '%" title="' + dayKey(days[i]) + '"></div>';
+    }).join("");
+    var total30 = daily.reduce(function(a,b){ return a + (b || 0); }, 0);
+    function short(d){ return (d.getMonth()+1) + "/" + d.getDate(); }
+    root.innerHTML =
+      '<h1>أرقام سكون</h1>' +
+      '<p class="sub">صفحة خاصة، الأرقام بتتحدّث لوحدها.</p>' +
+      '<div class="cards">' +
+        '<div class="card"><b>' + (opens === null ? "—" : num(opens)) + '</b><span>فتحات التطبيق (كل الوقت)</span></div>' +
+        '<div class="card"><b>' + (installs === null ? "—" : num(installs)) + '</b><span>تثبيتات على الموبايل</span></div>' +
+        '<div class="card"><b>' + num(total30) + '</b><span>فتحات آخر ٣٠ يوم</span></div>' +
+        '<div class="card"><b style="font-size:15px;line-height:1.6">' + START + '</b><span>العدّاد بدأ</span></div>' +
+      '</div>' +
+      '<div class="panel"><h2>فتحات كل يوم (آخر ٣٠ يوم)</h2><div class="bars">' + bars + '</div>' +
+        '<div class="axis"><span>' + short(days[0]) + '</span><span>' + short(days[29]) + '</span></div></div>' +
+      '<div class="panel"><h2>اللي الأرقام دي بتقوله واللي مش بتقوله</h2><ul class="note">' +
+        '<li>العدّاد مجهول تمامًا: بيعدّ الفتحات والتثبيتات بس. مفيش اسم ولا إيميل ولا أي حاجة عن الشخص أو حالته، ومحدش يقدر يعرف مين فتح التطبيق.</li>' +
+        '<li>التثبيتات على الآيفون مش بتتعدّ خالص، فالرقم ده أقل من الحقيقة — أرضية، مش الإجمالي.</li>' +
+        '<li>الفتحات فيها تجربتي أنا وأنا بجرّب التطبيق، فهي مش كلها ناس جديدة.</li>' +
+        '<li>الفتحة بتتعدّ مرة كل جلسة، مش كل صفحة. والتفصيل اليومي بيبدأ من ' + DAILY_FROM + '، فالأيام اللي قبله فاضية مش لأن محدش فتح.</li>' +
+      '</ul></div>' +
+      '<footer>سكون · أرقام مجهولة، من غير بيانات شخصية</footer>';
+  });
+})();
+</script>
+</body>
+</html>
