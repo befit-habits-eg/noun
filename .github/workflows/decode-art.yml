@@ -1,0 +1,28 @@
+name: decode-art
+on:
+  push:
+    paths:
+      - 'art-src/*.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 art into the repo
+        run: |
+          set -e
+          for f in art-src/*.b64; do
+            base=$(basename "$f" .b64)
+            base64 -d "$f" > "$base"
+            echo "wrote $base ($(wc -c < "$base") bytes)"
+          done
+      - name: Commit decoded images
+        run: |
+          git config user.name "sakoon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: decode art from base64" || echo "nothing to commit"
+          git push
