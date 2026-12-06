@@ -1,0 +1,26 @@
+name: decode-icons
+on:
+  push:
+    paths:
+      - 'icons-src/*.part'
+      - '.github/workflows/decode-icons.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack icons
+        run: |
+          set -e
+          cat icons-src/i*.part | base64 -d | tar -xz -C .
+          ls -la icon-*.png apple-touch-icon.png
+      - name: Commit icons
+        run: |
+          git config user.name "sakoon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: unpack tree icon set" || echo "nothing"
+          git push
