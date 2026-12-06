@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef9f2"/>
+      <stop offset="0.42" stop-color="#dcf2e6"/>
+      <stop offset="0.75" stop-color="#e3ecfa"/>
+      <stop offset="1" stop-color="#ebe6ff"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.68" stop-color="#f2fbf6"/>
+      <stop offset="1" stop-color="#d6f0e3"/>
+    </radialGradient>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfe6d4"/>
+      <stop offset="1" stop-color="#a6d9c2"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fd8ce"/>
+      <stop offset="1" stop-color="#bfe6dd"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="236" r="156" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="10"/>
+  <circle cx="256" cy="236" r="130" fill="none" stroke="#8fcfae" stroke-opacity="0.45" stroke-width="6"/>
+  <circle cx="256" cy="236" r="104" fill="url(#orb)" stroke="#7fc0a2" stroke-opacity="0.55" stroke-width="6"/>
+  <text x="256" y="252" text-anchor="middle" dominant-baseline="middle" font-family="'Noto Naskh Arabic','Noto Kufi Arabic','Segoe UI',sans-serif" font-size="104" font-weight="700" fill="#2f5d52">نون</text>
+  <path d="M-20 402c78-32 152 32 238 0s160-32 314 0v130H-20z" fill="url(#wave1)" fill-opacity="0.95"/>
+  <path d="M-20 436c86-26 158 30 246 2s166-26 306 4v90H-20z" fill="url(#wave2)" fill-opacity="0.9"/>
+</svg>
