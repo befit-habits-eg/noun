@@ -1,1 +1,0 @@
-sakoon upload pipeline test via editor route
