@@ -42,7 +42,7 @@
   var got = new URLSearchParams(location.search).get("k") || "";
   var root = document.getElementById("app");
   if (got !== KEY) {
-    root.innerHTML = '<div class="lock">الصفحة دي خاصة.<br>محتاجة اللينك الكامل اللي فيه المفتاح.</div>';
+    root.innerHTML = '<div class="lock">صفحة أرقام سكون.<br>محتاجة اللينك الكامل اللي فيه المفتاح.</div>';
     return;
   }
   function num(n){ try { return Number(n).toLocaleString("ar-EG"); } catch(e){ return String(n); } }
@@ -68,7 +68,7 @@
     function short(d){ return (d.getMonth()+1) + "/" + d.getDate(); }
     root.innerHTML =
       '<h1>أرقام سكون</h1>' +
-      '<p class="sub">صفحة خاصة، الأرقام بتتحدّث لوحدها.</p>' +
+      '<p class="sub">الأرقام بتتحدّث لوحدها.</p>' +
       '<div class="cards">' +
         '<div class="card"><b>' + (opens === null ? "—" : num(opens)) + '</b><span>فتحات التطبيق (كل الوقت)</span></div>' +
         '<div class="card"><b>' + (installs === null ? "—" : num(installs)) + '</b><span>تثبيتات على الموبايل</span></div>' +
