@@ -215,12 +215,49 @@ function Cottage({ onBack }) {
     return () => stopAllAudio();
   }, [mixOn, levels.rain, levels.thunder, levels.fire, levels.wind]);
 
+  const audioRef = useRef(null);
+  const stopVoice = () => {
+    hushVoice();
+    const a = audioRef.current;
+    if (a) {
+      try {
+        a.pause();
+        a.onended = null;
+        a.onerror = null;
+      } catch {}
+    }
+  };
+  const clip = (n) => "audio/cottage-" + String(n + 1).padStart(2, "0") + ".mp3";
+  const playScene = (n, onEnd) => {
+    let a = audioRef.current;
+    if (!a) {
+      a = new Audio();
+      audioRef.current = a;
+    }
+    let fell = false;
+    const fallback = () => {
+      if (fell) return;
+      fell = true;
+      speak(COTTAGE_SCENES[n].t, onEnd);
+    };
+    try {
+      a.pause();
+      a.onended = onEnd;
+      a.onerror = fallback;
+      a.src = clip(n);
+      a.currentTime = 0;
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(fallback);
+    } catch {
+      fallback();
+    }
+  };
   useEffect(() => {
     if (!playing) {
-      hushVoice();
+      stopVoice();
       return;
     }
-    speak(scene.t, () => {
+    playScene(i, () => {
       setI((n) => {
         if (n + 1 >= COTTAGE_SCENES.length) {
           setPlaying(false);
@@ -229,16 +266,23 @@ function Cottage({ onBack }) {
         return n + 1;
       });
     });
-    return () => hushVoice();
+    return stopVoice;
+  }, [playing, i]);
+
+  useEffect(() => {
+    if (!playing || i + 1 >= COTTAGE_SCENES.length) return;
+    const pre = new Audio();
+    pre.preload = "auto";
+    pre.src = clip(i + 1);
   }, [playing, i]);
 
   useEffect(() => () => {
-    hushVoice();
+    stopVoice();
     stopAllAudio();
   }, []);
 
   const go = (d) => {
-    hushVoice();
+    stopVoice();
     setI((n) => Math.min(COTTAGE_SCENES.length - 1, Math.max(0, n + d)));
   };
   const toggleMix = (k) => {
@@ -287,7 +331,7 @@ function Cottage({ onBack }) {
       h("button", { type: "button", className: "sk-btn sk41-nav-side", onClick: () => go(1), disabled: i === COTTAGE_SCENES.length - 1, "aria-label": "اللي بعده" }, "التالي"),
     ),
     h("div", { className: "sk41-dots" }, COTTAGE_SCENES.map((_, n) => h("span", { key: n, className: n === i ? "is-on" : "" }))),
-    h("p", { className: "sk-soft" }, "الأصوات بتتعمل جوّه التطبيق، مفيش ملفات ولا نت. الحكاية بتتقرا بصوت التليفون العربي."),
+    h("p", { className: "sk-soft" }, "الحكاية بصوت دافي مسجّل، ولو الملف مش موجود بتتقرا بصوت التليفون. الأصوات بتتعمل جوّه التطبيق، من غير نت."),
   );
 }
 
