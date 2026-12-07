@@ -1,0 +1,363 @@
+/* ============================================================
+   سكون v41 — إضافات: أول شاشة، الكوخ، التلوين، النوم، الهدوء،
+   البحر الحقيقي، ست ثيمات، وتظبيط المقاسات من ٣٦٠ لـ ٤٣٠.
+   بيتحمّل بعد app.css، فممكن يزوّد أو يظبّط أي حاجة فيه.
+   ============================================================ */
+
+/* ---------- ١) أول شاشة: الترتيب ---------- */
+.sk-home { display: flex; flex-direction: column; }
+.sk-home > * { order: 10; }
+.sk-home > .sk-greet { order: 1; }
+.sk-home > .sk41-lead { order: 2; }
+.sk-home > .sk-today { order: 3; }
+.sk-home > .sk-mood { order: 4; }
+.sk-home > .sk-moment-btn { order: 5; }
+.sk-home > .sk-install-big { order: 22; }
+.sk-home > .sk-group { order: 30; }
+.sk-home > .sk-promo { order: 40; }
+.sk-home > .sk-promo-all { order: 41; }
+.sk-home > .sk-note { order: 50; }
+.sk-home > .sk-soft { order: 51; }
+/* كارت الطوارئ القديم اتشال، لأن «هدوء الطوارئ» بقى في الكروت اللي فوق */
+.sk-home > .sk-urgent-card { display: none; }
+.sk-home > .sk-div { display: none; }
+
+.sk41-lead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-block: 14px 6px;
+}
+.sk41-lead-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 13px 12px;
+  border: 1px solid var(--sk-line);
+  border-radius: 20px;
+  background: var(--sk-card);
+  box-shadow: var(--sk-shadow);
+  color: var(--sk-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 104px;
+  justify-content: space-between;
+}
+.sk41-lead-card:active { transform: scale(.985); }
+.sk41-lead-card.is-wide { grid-column: 1 / -1; min-height: 82px; flex-direction: row; align-items: center; gap: 12px; }
+.sk41-lead-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -34px;
+  inset-inline-start: -26px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sk41-tint, rgba(255, 213, 140, .5)), transparent 70%);
+  pointer-events: none;
+}
+.sk41-lead-card strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+.sk41-lead-card small { display: block; font-size: 11.5px; line-height: 1.45; color: var(--sk-ink-2); }
+.sk41-lead-ico {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: var(--sk-card-2);
+  border: 1px solid var(--sk-line);
+  color: var(--sk-accent);
+}
+.sk41-lead-a { --sk41-tint: rgba(150, 200, 255, .55); }
+.sk41-lead-b { --sk41-tint: rgba(140, 235, 205, .55); }
+.sk41-lead-c { --sk41-tint: rgba(255, 190, 150, .55); }
+.sk41-lead-c .sk41-lead-ico { color: #d08154; }
+
+/* ---------- ٢) الكوخ ---------- */
+.sk41-cottage { position: relative; }
+.sk41-stage {
+  position: relative;
+  height: 246px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .2), 0 18px 30px -18px rgba(4, 30, 26, .8), 0 4px 0 var(--th-edge, rgba(0, 0, 0, .2));
+  background: #1a120d;
+}
+.sk41-stage svg { width: 100%; height: 100%; display: block; }
+.sk41-rain-line { animation: sk41-rain 1.05s linear infinite; }
+.sk41-rain-b { animation-duration: .82s; opacity: .6; }
+.sk41-flash { animation: sk41-flash 13s linear infinite; }
+.sk41-glow { animation: sk41-flicker 3.6s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+.sk41-steam { animation: sk41-steam 5.5s ease-in-out infinite; }
+.sk41-stage-badge {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.sk41-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(12, 22, 20, .55);
+  backdrop-filter: blur(6px);
+  color: #f6efe2;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sk41-chip.is-on { background: rgba(255, 206, 128, .92); color: #2b1d10; border-color: transparent; font-weight: 700; }
+.sk41-line {
+  margin-block: 14px 0;
+  padding: 14px 16px;
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--sk-line);
+  border-radius: 20px;
+  background: var(--sk-card);
+  font-size: 17.5px;
+  line-height: 1.85;
+  color: var(--sk-ink);
+  animation: sk41-fade .6s ease both;
+}
+.sk41-line p { margin: 0; }
+.sk41-nav { display: flex; align-items: center; gap: 8px; margin-block-start: 12px; }
+.sk41-nav .sk-btn { margin-block-start: 0; }
+.sk41-nav-side { flex: 0 0 auto; width: auto; min-width: 96px; }
+.sk41-nav-main { flex: 1 1 auto; }
+.sk41-dots { display: flex; gap: 5px; justify-content: center; margin-block-start: 12px; }
+.sk41-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--sk-line); }
+.sk41-dots span.is-on { background: var(--sk-accent); width: 18px; border-radius: 99px; }
+.sk41-mix { display: flex; flex-wrap: wrap; gap: 7px; margin-block-start: 12px; }
+
+/* ---------- ٣) التلوين ---------- */
+.sk41-colour-page {
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  background: #fffdf7;
+  box-shadow: var(--sk-shadow);
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.sk41-colour-page svg { display: block; width: 100%; height: auto; }
+.sk41-colour-page path,
+.sk41-colour-page circle,
+.sk41-colour-page ellipse,
+.sk41-colour-page rect { cursor: pointer; }
+.sk41-palette {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 2px 4px;
+  margin-block-start: 10px;
+  scrollbar-width: none;
+}
+.sk41-palette::-webkit-scrollbar { display: none; }
+.sk41-swatch {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--sk-line);
+  background: var(--sw);
+  cursor: pointer;
+  padding: 0;
+}
+.sk41-swatch.is-on { border-color: var(--sk-ink); transform: scale(1.12); box-shadow: 0 0 0 3px var(--sk-card-2); }
+.sk41-colour-tabs { display: flex; gap: 7px; overflow-x: auto; padding-block-end: 4px; margin-block-start: 6px; scrollbar-width: none; }
+.sk41-colour-tabs::-webkit-scrollbar { display: none; }
+.sk41-tab {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sk-line);
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sk41-tab.is-on { background: var(--sk-accent); border-color: transparent; color: #fff; font-weight: 700; }
+.sk41-colour-row { display: flex; gap: 8px; align-items: center; margin-block-start: 10px; }
+.sk41-colour-row .sk-btn { margin-block-start: 0; }
+
+/* ---------- ٤) النوم ---------- */
+.sk41-sleep-hero {
+  position: relative;
+  padding: 18px 16px;
+  border-radius: 24px;
+  border: 1px solid var(--sk-line);
+  background: linear-gradient(165deg, rgba(30, 44, 78, .92), rgba(18, 28, 54, .95));
+  color: #eef2ff;
+  overflow: hidden;
+}
+.sk41-sleep-hero strong { display: block; font-size: 17px; margin-block-end: 6px; }
+.sk41-sleep-hero p { margin: 0; font-size: 13px; line-height: 1.7; color: #bcc8e6; }
+.sk41-moon { position: absolute; inset-block-start: 12px; inset-inline-end: 14px; opacity: .85; }
+.sk41-timer { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 12px; }
+.sk41-timer button {
+  flex: 1 1 64px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .07);
+  color: #eef2ff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sk41-timer button.is-on { background: rgba(180, 205, 255, .9); color: #16203c; font-weight: 700; border-color: transparent; }
+.sk41-sleep-now { margin-block-start: 12px; font-size: 13px; color: #cdd8f2; min-height: 20px; }
+.sk41-steps { display: flex; flex-direction: column; gap: 9px; margin-block-start: 14px; }
+.sk41-step {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 12px 13px;
+  border: 1px solid var(--sk-line);
+  border-radius: 18px;
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+}
+.sk41-step.is-done { opacity: .55; }
+.sk41-step-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sk-card-2);
+  border: 1px solid var(--sk-line);
+  font-size: 12px;
+  font-weight: 700;
+}
+.sk41-step.is-done .sk41-step-num { background: var(--sk-accent); color: #fff; border-color: transparent; }
+
+/* ---------- ٥) البحر الحقيقي ---------- */
+.sk41-sea {
+  position: relative;
+  height: 260px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .25), 0 16px 28px -18px rgba(4, 40, 60, .8);
+}
+.sk41-sea svg { display: block; width: 100%; height: 100%; }
+.sk41-wave-a { animation: sk41-drift 11s linear infinite; }
+.sk41-wave-b { animation: sk41-drift 8s linear infinite reverse; }
+.sk41-wave-c { animation: sk41-drift 6s linear infinite; }
+.sk41-glint { animation: sk41-glint 4.5s ease-in-out infinite; }
+
+/* ---------- ٦) الهدوء (باب الخروج للراحة) ---------- */
+.sk41-hub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 14px; }
+.sk41-hub-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 96px;
+  padding: 13px;
+  border: 1px solid var(--sk-line);
+  border-radius: 20px;
+  background: var(--sk-card);
+  box-shadow: var(--sk-shadow);
+  color: var(--sk-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sk41-hub-btn:active { transform: scale(.985); }
+.sk41-hub-btn strong { font-size: 14.5px; font-weight: 800; }
+.sk41-hub-btn small { font-size: 11.5px; color: var(--sk-ink-2); line-height: 1.45; }
+
+/* ---------- ٧) ست ثيمات جديدة ---------- */
+/* نهار */
+.sk-app[data-theme=day] { --th-accent: #2f7f9e; --th-wash-a: rgba(255, 226, 160, .34); --th-wash-b: rgba(160, 214, 235, .3); --th-chip-a: #fff6e2; --th-chip-b: #e8f3fa; }
+.sk-app[data-theme=day]:not(.is-night) { background: linear-gradient(176deg, #fff8ea, #f2f7fb 42%, #e6f1f7 74%, #fdf3e4); }
+/* ليل */
+.sk-app[data-theme=night2] { --th-accent: #8fa7d8; --th-wash-a: rgba(70, 90, 160, .34); --th-wash-b: rgba(40, 60, 120, .3); --th-chip-a: rgba(255, 255, 255, .14); --th-chip-b: rgba(255, 255, 255, .05); }
+.sk-app[data-theme=night2]:not(.is-night) { background: linear-gradient(176deg, #e7ecf7, #d7e0f0 45%, #c9d6ec); }
+/* بناتي */
+.sk-app[data-theme=girly] { --th-accent: #c45f92; --th-wash-a: rgba(250, 170, 205, .4); --th-wash-b: rgba(255, 214, 170, .3); --th-chip-a: #ffe6f1; --th-chip-b: #ffe0e6; }
+.sk-app[data-theme=girly]:not(.is-night) { background: linear-gradient(176deg, #fff0f6, #ffe3ef 40%, #ffe0e4 70%, #fff1f7); }
+/* نهر */
+.sk-app[data-theme=river] { --th-accent: #2f8f76; --th-wash-a: rgba(120, 210, 180, .36); --th-wash-b: rgba(150, 200, 240, .26); --th-chip-a: #e3f7ef; --th-chip-b: #dff0f8; }
+.sk-app[data-theme=river]:not(.is-night) { background: linear-gradient(176deg, #eafaf2, #d9f2ea 38%, #cfe9f3 72%, #e8f6f0); }
+/* بحر */
+.sk-app[data-theme=sea2] { --th-accent: #0b7fa8; --th-wash-a: rgba(30, 160, 205, .36); --th-wash-b: rgba(90, 200, 210, .26); --th-chip-a: #ddf3fb; --th-chip-b: #d3eef5; }
+.sk-app[data-theme=sea2]:not(.is-night) { background: linear-gradient(176deg, #dff5fd, #c3e9f6 40%, #a9d9ee 72%, #cfeaf7); }
+/* سما */
+.sk-app[data-theme=sky] { --th-accent: #4f7fc4; --th-wash-a: rgba(150, 190, 245, .4); --th-wash-b: rgba(215, 200, 250, .3); --th-chip-a: #eaf2ff; --th-chip-b: #eee8fd; }
+.sk-app[data-theme=sky]:not(.is-night) { background: linear-gradient(176deg, #f2f7ff, #e2edff 38%, #dfe3fb 70%, #f0f4ff); }
+.sk-app.is-night[data-theme=day] { --th-top: #24424e; --th-bottom: #16292f; }
+.sk-app.is-night[data-theme=girly] { --th-top: #4a2233; --th-bottom: #2c1420; }
+.sk-app.is-night[data-theme=river] { --th-top: #123b33; --th-bottom: #0a2723; }
+.sk-app.is-night[data-theme=sea2] { --th-top: #0e3547; --th-bottom: #08202b; }
+.sk-app.is-night[data-theme=sky] { --th-top: #1f2c4a; --th-bottom: #131c30; }
+
+/* ---------- ٨) تظبيط المقاسات ٣٦٠ ← ٤٣٠ ---------- */
+@media (max-width: 430px) {
+  .sk41-lead-card { min-height: 98px; padding: 12px; }
+  .sk41-lead-card strong { font-size: 15px; }
+  .sk41-stage { height: 220px; }
+  .sk41-line { font-size: 16.5px; min-height: 98px; }
+  .sk41-sea { height: 232px; }
+}
+@media (max-width: 380px) {
+  .sk41-lead { gap: 8px; }
+  .sk41-lead-card { min-height: 92px; padding: 11px 10px; }
+  .sk41-lead-card strong { font-size: 14px; }
+  .sk41-lead-card small { font-size: 10.5px; }
+  .sk41-lead-ico { width: 34px; height: 34px; }
+  .sk41-hub { gap: 8px; }
+  .sk41-hub-btn { padding: 11px; min-height: 90px; }
+  .sk41-nav-side { min-width: 78px; }
+  .sk41-line { font-size: 15.5px; }
+  .sk41-stage { height: 200px; }
+  .sk41-sea { height: 210px; }
+}
+
+@keyframes sk41-rain { from { transform: translateY(-26px); } to { transform: translateY(150px); } }
+@keyframes sk41-flash { 0%, 88%, 100% { opacity: 0; } 89% { opacity: .9; } 90% { opacity: .1; } 91% { opacity: .65; } 92.5% { opacity: 0; } }
+@keyframes sk41-flicker { 0% { opacity: .72; } 35% { opacity: .95; } 60% { opacity: .8; } 100% { opacity: 1; } }
+@keyframes sk41-steam { 0% { opacity: .0; transform: translateY(0); } 30% { opacity: .5; } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes sk41-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sk41-drift { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+@keyframes sk41-glint { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk41-rain-line, .sk41-flash, .sk41-glow, .sk41-steam, .sk41-wave-a, .sk41-wave-b, .sk41-wave-c, .sk41-glint, .sk41-line { animation: none !important; }
+}
+
+/* ---------- ٩) الهيدر: ٤ أزرار مش صف طويل ---------- */
+@media (max-width: 520px) {
+  .sk-top { align-items: flex-start; }
+  .sk-tools { display: grid; grid-template-columns: auto auto; gap: 6px; justify-content: end; }
+  .sk-pill { min-height: 31px; padding: 4px 9px; font-size: 11px; }
+  .sk-brand-wrap { gap: 4px; }
+  .sk-mark { width: 42px; height: 42px; }
+}
+
+/* ---------- ١٠) تفاصيل صغيرة ---------- */
+.sk41-stage-badge { inset-block-start: auto; inset-block-end: 10px; inset-inline-start: auto; inset-inline-end: 10px; }
+.sk41-chip { font-size: 11.5px; min-height: 28px; padding: 3px 9px; }
+.sk41-palette { inset-block-end: 84px; background: linear-gradient(180deg, transparent, var(--sk-card) 42%); }
+.sk41-mix { justify-content: center; }
